@@ -11,13 +11,7 @@ pub enum AlertLevel {
 
 impl AlertLevel {
     #[must_use]
-    pub fn of(num: u8) -> Option<Self> {
-        match num {
-            1 => Some(AlertLevel::Warning),
-            2 => Some(AlertLevel::Fatal),
-            _ => None,
-        }
-    }
+    pub fn of(num: u8) -> Option<Self> { panic!("STUB: not implemented") }
 }
 
 #[derive(Debug, Clone, Copy)]
@@ -54,38 +48,7 @@ pub enum AlertDescription {
 
 impl AlertDescription {
     #[must_use]
-    pub fn of(num: u8) -> Option<Self> {
-        match num {
-            0 => Some(AlertDescription::CloseNotify),
-            10 => Some(AlertDescription::UnexpectedMessage),
-            20 => Some(AlertDescription::BadRecordMac),
-            22 => Some(AlertDescription::RecordOverflow),
-            40 => Some(AlertDescription::HandshakeFailure),
-            42 => Some(AlertDescription::BadCertificate),
-            43 => Some(AlertDescription::UnsupportedCertificate),
-            44 => Some(AlertDescription::CertificateRevoked),
-            45 => Some(AlertDescription::CertificateExpired),
-            46 => Some(AlertDescription::CertificateUnknown),
-            47 => Some(AlertDescription::IllegalParameter),
-            48 => Some(AlertDescription::UnknownCa),
-            49 => Some(AlertDescription::AccessDenied),
-            50 => Some(AlertDescription::DecodeError),
-            51 => Some(AlertDescription::DecryptError),
-            70 => Some(AlertDescription::ProtocolVersion),
-            71 => Some(AlertDescription::InsufficientSecurity),
-            80 => Some(AlertDescription::InternalError),
-            86 => Some(AlertDescription::InappropriateFallback),
-            90 => Some(AlertDescription::UserCanceled),
-            109 => Some(AlertDescription::MissingExtension),
-            110 => Some(AlertDescription::UnsupportedExtension),
-            112 => Some(AlertDescription::UnrecognizedName),
-            113 => Some(AlertDescription::BadCertificateStatusResponse),
-            115 => Some(AlertDescription::UnknownPskIdentity),
-            116 => Some(AlertDescription::CertificateRequired),
-            120 => Some(AlertDescription::NoApplicationProtocol),
-            _ => None,
-        }
-    }
+    pub fn of(num: u8) -> Option<Self> { panic!("STUB: not implemented") }
 }
 
 #[derive(Debug)]
@@ -97,25 +60,9 @@ pub struct Alert {
 
 impl Alert {
     #[must_use]
-    pub fn new(level: AlertLevel, description: AlertDescription) -> Self {
-        Self { level, description }
-    }
+    pub fn new(level: AlertLevel, description: AlertDescription) -> Self { panic!("STUB: not implemented") }
 
-    pub fn parse(buf: &mut ParseBuffer<'_>) -> Result<Alert, TlsError> {
-        let level = buf.read_u8()?;
-        let desc = buf.read_u8()?;
+    pub fn parse(buf: &mut ParseBuffer<'_>) -> Result<Alert, TlsError> { panic!("STUB: not implemented") }
 
-        Ok(Self {
-            level: AlertLevel::of(level).ok_or(TlsError::DecodeError)?,
-            description: AlertDescription::of(desc).ok_or(TlsError::DecodeError)?,
-        })
-    }
-
-    pub fn encode(&self, buf: &mut CryptoBuffer<'_>) -> Result<(), TlsError> {
-        buf.push(self.level as u8)
-            .map_err(|_| TlsError::EncodeError)?;
-        buf.push(self.description as u8)
-            .map_err(|_| TlsError::EncodeError)?;
-        Ok(())
-    }
+    pub fn encode(&self, buf: &mut CryptoBuffer<'_>) -> Result<(), TlsError> { panic!("STUB: not implemented") }
 }

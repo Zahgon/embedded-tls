@@ -4,12 +4,12 @@ macro_rules! extension_group {
     }) => {
         #[derive(Debug, Clone)]
         #[cfg_attr(feature = "defmt", derive(defmt::Format))]
-        #[allow(dead_code)] // extension_data may not be used
+        #[allow(dead_code)] 
         pub enum $name$(<$lt>)? {
             $($extension($extension_data)),+
         }
 
-        #[allow(dead_code)] // not all methods are used
+        #[allow(dead_code)] 
         impl$(<$lt>)? $name$(<$lt>)? {
             pub fn extension_type(&self) -> crate::extensions::ExtensionType {
                 match self {
@@ -26,7 +26,7 @@ macro_rules! extension_group {
             }
 
             pub fn parse(buf: &mut crate::parse_buffer::ParseBuffer$(<$lt>)?) -> Result<Self, crate::TlsError> {
-                // Consume extension data even if we don't recognize the extension
+                
                 let extension_type = crate::extensions::ExtensionType::parse(buf);
                 let data_len = buf.read_u16().map_err(|_| crate::TlsError::DecodeError)? as usize;
                 let mut ext_data = buf.slice(data_len).map_err(|_| crate::TlsError::DecodeError)?;
@@ -51,11 +51,7 @@ macro_rules! extension_group {
                     #[allow(unreachable_patterns)]
                     other => {
                         warn!("Read unexpected ExtensionType: {:?}", other);
-                        // Section 4.2.  Extensions
-                        // If an implementation receives an extension
-                        // which it recognizes and which is not specified for the message in
-                        // which it appears, it MUST abort the handshake with an
-                        // "illegal_parameter" alert.
+                        
                         Err(crate::TlsError::AbortHandshake(
                             crate::alert::AlertLevel::Fatal,
                             crate::alert::AlertDescription::IllegalParameter,
@@ -84,7 +80,7 @@ macro_rules! extension_group {
                                 .map_err(|_| crate::TlsError::DecodeError)?;
                         }
                         Err(crate::TlsError::UnknownExtensionType) => {
-                            // ignore unrecognized extension type
+                            
                         }
                         Err(err) => return Err(err),
                     }
@@ -97,6 +93,4 @@ macro_rules! extension_group {
     };
 }
 
-// This re-export makes it possible to omit #[macro_export]
-// https://stackoverflow.com/a/67140319
 pub(crate) use extension_group;

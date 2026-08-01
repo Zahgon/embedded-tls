@@ -12,13 +12,7 @@ pub struct Unimplemented<'a> {
 
 impl<'a> Unimplemented<'a> {
     #[allow(clippy::unnecessary_wraps)]
-    pub fn parse(buf: &mut ParseBuffer<'a>) -> Result<Self, ParseError> {
-        Ok(Self {
-            data: buf.as_slice(),
-        })
-    }
+    pub fn parse(buf: &mut ParseBuffer<'a>) -> Result<Self, ParseError> { panic!("STUB: not implemented") }
 
-    pub fn encode(&self, buf: &mut CryptoBuffer) -> Result<(), TlsError> {
-        buf.extend_from_slice(self.data)
-    }
+    pub fn encode(&self, buf: &mut CryptoBuffer) -> Result<(), TlsError> { panic!("STUB: not implemented") }
 }

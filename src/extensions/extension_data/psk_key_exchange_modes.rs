@@ -12,20 +12,9 @@ pub enum PskKeyExchangeMode {
     PskDheKe = 1,
 }
 impl PskKeyExchangeMode {
-    fn parse(buf: &mut ParseBuffer) -> Result<Self, ParseError> {
-        match buf.read_u8()? {
-            0 => Ok(Self::PskKe),
-            1 => Ok(Self::PskDheKe),
-            other => {
-                warn!("Read unknown PskKeyExchangeMode: {}", other);
-                Err(ParseError::InvalidData)
-            }
-        }
-    }
+    fn parse(buf: &mut ParseBuffer) -> Result<Self, ParseError> { panic!("STUB: not implemented") }
 
-    fn encode(self, buf: &mut CryptoBuffer) -> Result<(), TlsError> {
-        buf.push(self as u8).map_err(|_| TlsError::EncodeError)
-    }
+    fn encode(self, buf: &mut CryptoBuffer) -> Result<(), TlsError> { panic!("STUB: not implemented") }
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -34,20 +23,7 @@ pub struct PskKeyExchangeModes<const N: usize> {
     pub modes: Vec<PskKeyExchangeMode, N>,
 }
 impl<const N: usize> PskKeyExchangeModes<N> {
-    pub fn parse(buf: &mut ParseBuffer) -> Result<Self, ParseError> {
-        let data_length = buf.read_u8()? as usize;
+    pub fn parse(buf: &mut ParseBuffer) -> Result<Self, ParseError> { panic!("STUB: not implemented") }
 
-        Ok(Self {
-            modes: buf.read_list::<_, N>(data_length, PskKeyExchangeMode::parse)?,
-        })
-    }
-
-    pub fn encode(&self, buf: &mut CryptoBuffer) -> Result<(), TlsError> {
-        buf.with_u8_length(|buf| {
-            for mode in &self.modes {
-                mode.encode(buf)?;
-            }
-            Ok(())
-        })
-    }
+    pub fn encode(&self, buf: &mut CryptoBuffer) -> Result<(), TlsError> { panic!("STUB: not implemented") }
 }

@@ -4,12 +4,10 @@ use p256::ecdh::SharedSecret;
 
 pub struct CryptoEngine {}
 
-#[allow(clippy::unused_self, clippy::needless_pass_by_value)] // TODO
+#[allow(clippy::unused_self, clippy::needless_pass_by_value)] 
 impl CryptoEngine {
-    pub fn new(_group: NamedGroup, _shared: SharedSecret) -> Self {
-        Self {}
-    }
+    pub fn new(_group: NamedGroup, _shared: SharedSecret) -> Self { panic!("STUB: not implemented") }
 
     #[allow(dead_code)]
-    pub fn decrypt(&self, _: &ApplicationData) {}
+    pub fn decrypt(&self, _: &ApplicationData) { panic!("STUB: not implemented") }
 }

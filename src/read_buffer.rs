@@ -1,4 +1,4 @@
-/// A reference to consume bytes from the internal buffer.
+
 #[must_use]
 pub struct ReadBuffer<'a> {
     data: &'a [u8],
@@ -10,89 +10,38 @@ pub struct ReadBuffer<'a> {
 
 impl<'a> ReadBuffer<'a> {
     #[inline]
-    pub(crate) fn new(buffer: &'a [u8], decrypted_consumed: &'a mut usize) -> Self {
-        Self {
-            data: buffer,
-            consumed: 0,
-            used: false,
-            decrypted_consumed,
-        }
-    }
+    pub(crate) fn new(buffer: &'a [u8], decrypted_consumed: &'a mut usize) -> Self { panic!("STUB: not implemented") }
 
     #[inline]
     #[must_use]
-    pub fn len(&self) -> usize {
-        self.data.len() - self.consumed
-    }
+    pub fn len(&self) -> usize { panic!("STUB: not implemented") }
 
     #[inline]
     #[must_use]
-    pub fn is_empty(&self) -> bool {
-        self.len() == 0
-    }
+    pub fn is_empty(&self) -> bool { panic!("STUB: not implemented") }
 
-    /// Consumes and returns a slice of at most `count` bytes.
     #[inline]
-    pub fn peek(&mut self, count: usize) -> &'a [u8] {
-        let count = self.len().min(count);
-        let start = self.consumed;
+    pub fn peek(&mut self, count: usize) -> &'a [u8] { panic!("STUB: not implemented") }
 
-        // We mark the buffer used to prevent dropping unconsumed bytes.
-        self.used = true;
-
-        &self.data[start..start + count]
-    }
-
-    /// Consumes and returns a slice of at most `count` bytes.
     #[inline]
-    pub fn peek_all(&mut self) -> &'a [u8] {
-        self.peek(self.len())
-    }
+    pub fn peek_all(&mut self) -> &'a [u8] { panic!("STUB: not implemented") }
 
-    /// Consumes and returns a slice of at most `count` bytes.
     #[inline]
-    pub fn pop(&mut self, count: usize) -> &'a [u8] {
-        let count = self.len().min(count);
-        let start = self.consumed;
-        self.consumed += count;
-        self.used = true;
+    pub fn pop(&mut self, count: usize) -> &'a [u8] { panic!("STUB: not implemented") }
 
-        &self.data[start..start + count]
-    }
-
-    /// Consumes and returns the internal buffer.
     #[inline]
-    pub fn pop_all(&mut self) -> &'a [u8] {
-        self.pop(self.len())
-    }
+    pub fn pop_all(&mut self) -> &'a [u8] { panic!("STUB: not implemented") }
 
-    /// Drops the reference and restores internal buffer.
     #[inline]
-    pub fn revert(self) {
-        core::mem::forget(self);
-    }
+    pub fn revert(self) { panic!("STUB: not implemented") }
 
-    /// Tries to fills the buffer by consuming and copying bytes into it.
     #[inline]
-    pub fn pop_into(&mut self, buf: &mut [u8]) -> usize {
-        let to_copy = self.pop(buf.len());
-
-        buf[..to_copy.len()].copy_from_slice(to_copy);
-
-        to_copy.len()
-    }
+    pub fn pop_into(&mut self, buf: &mut [u8]) -> usize { panic!("STUB: not implemented") }
 }
 
 impl Drop for ReadBuffer<'_> {
     #[inline]
-    fn drop(&mut self) {
-        *self.decrypted_consumed += if self.used {
-            self.consumed
-        } else {
-            // Consume all if dropped unused
-            self.data.len()
-        };
-    }
+    fn drop(&mut self) { panic!("STUB: not implemented") }
 }
 
 #[cfg(test)]

@@ -10,233 +10,82 @@ pub struct CryptoBuffer<'b> {
 
 impl<'b> CryptoBuffer<'b> {
     #[allow(dead_code)]
-    pub(crate) fn empty() -> Self {
-        Self {
-            buf: &mut [],
-            offset: 0,
-            len: 0,
-        }
-    }
+    pub(crate) fn empty() -> Self { panic!("STUB: not implemented") }
 
-    pub(crate) fn wrap(buf: &'b mut [u8]) -> Self {
-        Self {
-            buf,
-            offset: 0,
-            len: 0,
-        }
-    }
+    pub(crate) fn wrap(buf: &'b mut [u8]) -> Self { panic!("STUB: not implemented") }
 
-    pub(crate) fn wrap_with_pos(buf: &'b mut [u8], pos: usize) -> Self {
-        Self {
-            buf,
-            offset: 0,
-            len: pos,
-        }
-    }
+    pub(crate) fn wrap_with_pos(buf: &'b mut [u8], pos: usize) -> Self { panic!("STUB: not implemented") }
 
-    pub fn push(&mut self, b: u8) -> Result<(), TlsError> {
-        if self.space() > 0 {
-            self.buf[self.offset + self.len] = b;
-            self.len += 1;
-            Ok(())
-        } else {
-            error!("Failed to push byte");
-            Err(TlsError::InsufficientSpace)
-        }
-    }
+    pub fn push(&mut self, b: u8) -> Result<(), TlsError> { panic!("STUB: not implemented") }
 
-    pub fn push_u16(&mut self, num: u16) -> Result<(), TlsError> {
-        let data = num.to_be_bytes();
-        self.extend_from_slice(&data)
-    }
+    pub fn push_u16(&mut self, num: u16) -> Result<(), TlsError> { panic!("STUB: not implemented") }
 
-    pub fn push_u24(&mut self, num: u32) -> Result<(), TlsError> {
-        let data = num.to_be_bytes();
-        self.extend_from_slice(&[data[1], data[2], data[3]])
-    }
+    pub fn push_u24(&mut self, num: u32) -> Result<(), TlsError> { panic!("STUB: not implemented") }
 
-    pub fn push_u32(&mut self, num: u32) -> Result<(), TlsError> {
-        let data = num.to_be_bytes();
-        self.extend_from_slice(&data)
-    }
+    pub fn push_u32(&mut self, num: u32) -> Result<(), TlsError> { panic!("STUB: not implemented") }
 
-    fn set(&mut self, idx: usize, val: u8) -> Result<(), TlsError> {
-        if idx < self.len {
-            self.buf[self.offset + idx] = val;
-            Ok(())
-        } else {
-            error!(
-                "Failed to set byte: index {} is out of range for {} elements",
-                idx, self.len
-            );
-            Err(TlsError::InsufficientSpace)
-        }
-    }
+    fn set(&mut self, idx: usize, val: u8) -> Result<(), TlsError> { panic!("STUB: not implemented") }
 
-    fn set_u16(&mut self, idx: usize, val: u16) -> Result<(), TlsError> {
-        let [upper, lower] = val.to_be_bytes();
-        self.set(idx, upper)?;
-        self.set(idx + 1, lower)?;
-        Ok(())
-    }
+    fn set_u16(&mut self, idx: usize, val: u16) -> Result<(), TlsError> { panic!("STUB: not implemented") }
 
-    fn set_u24(&mut self, idx: usize, val: u32) -> Result<(), TlsError> {
-        let [_, upper, mid, lower] = val.to_be_bytes();
-        self.set(idx, upper)?;
-        self.set(idx + 1, mid)?;
-        self.set(idx + 2, lower)?;
-        Ok(())
-    }
+    fn set_u24(&mut self, idx: usize, val: u32) -> Result<(), TlsError> { panic!("STUB: not implemented") }
 
-    pub fn as_mut_slice(&mut self) -> &mut [u8] {
-        &mut self.buf[self.offset..self.offset + self.len]
-    }
+    pub fn as_mut_slice(&mut self) -> &mut [u8] { panic!("STUB: not implemented") }
 
-    pub fn as_slice(&self) -> &[u8] {
-        &self.buf[self.offset..self.offset + self.len]
-    }
+    pub fn as_slice(&self) -> &[u8] { panic!("STUB: not implemented") }
 
-    fn extend_internal(&mut self, other: &[u8]) -> Result<(), TlsError> {
-        if self.space() < other.len() {
-            error!(
-                "Failed to extend buffer. Space: {} required: {}",
-                self.space(),
-                other.len()
-            );
-            Err(TlsError::InsufficientSpace)
-        } else {
-            let start = self.offset + self.len;
-            self.buf[start..start + other.len()].clone_from_slice(other);
-            self.len += other.len();
-            Ok(())
-        }
-    }
+    fn extend_internal(&mut self, other: &[u8]) -> Result<(), TlsError> { panic!("STUB: not implemented") }
 
-    fn space(&self) -> usize {
-        self.capacity() - (self.offset + self.len)
-    }
+    fn space(&self) -> usize { panic!("STUB: not implemented") }
 
-    pub fn extend_from_slice(&mut self, other: &[u8]) -> Result<(), TlsError> {
-        self.extend_internal(other)
-    }
+    pub fn extend_from_slice(&mut self, other: &[u8]) -> Result<(), TlsError> { panic!("STUB: not implemented") }
 
-    fn truncate_internal(&mut self, len: usize) {
-        if len <= self.capacity() - self.offset {
-            self.len = len;
-        }
-    }
+    fn truncate_internal(&mut self, len: usize) { panic!("STUB: not implemented") }
 
-    pub fn truncate(&mut self, len: usize) {
-        self.truncate_internal(len);
-    }
+    pub fn truncate(&mut self, len: usize) { panic!("STUB: not implemented") }
 
-    pub fn len(&self) -> usize {
-        self.len
-    }
+    pub fn len(&self) -> usize { panic!("STUB: not implemented") }
 
-    pub fn is_empty(&self) -> bool {
-        self.len == 0
-    }
+    pub fn is_empty(&self) -> bool { panic!("STUB: not implemented") }
 
-    pub fn release(self) -> (&'b mut [u8], usize, usize) {
-        (self.buf, self.offset, self.len)
-    }
+    pub fn release(self) -> (&'b mut [u8], usize, usize) { panic!("STUB: not implemented") }
 
-    pub fn capacity(&self) -> usize {
-        self.buf.len()
-    }
+    pub fn capacity(&self) -> usize { panic!("STUB: not implemented") }
 
-    pub fn forward(self) -> CryptoBuffer<'b> {
-        let len = self.len;
-        self.offset(len)
-    }
+    pub fn forward(self) -> CryptoBuffer<'b> { panic!("STUB: not implemented") }
 
-    pub fn rewind(self) -> CryptoBuffer<'b> {
-        self.offset(0)
-    }
+    pub fn rewind(self) -> CryptoBuffer<'b> { panic!("STUB: not implemented") }
 
-    pub(crate) fn offset(self, offset: usize) -> CryptoBuffer<'b> {
-        let new_len = self.len + self.offset - offset;
-        /*info!(
-            "offset({}) len({}) -> offset({}), len({})",
-            self.offset, self.len, offset, new_len
-        );*/
-        CryptoBuffer {
-            buf: self.buf,
-            len: new_len,
-            offset,
-        }
-    }
+    pub(crate) fn offset(self, offset: usize) -> CryptoBuffer<'b> { panic!("STUB: not implemented") }
 
     pub fn with_u8_length<R>(
         &mut self,
         op: impl FnOnce(&mut Self) -> Result<R, TlsError>,
-    ) -> Result<R, TlsError> {
-        let len_pos = self.len;
-        self.push(0)?;
-        let start = self.len;
-
-        let r = op(self)?;
-
-        let len = (self.len() - start) as u8;
-        self.set(len_pos, len)?;
-
-        Ok(r)
-    }
+    ) -> Result<R, TlsError> { panic!("STUB: not implemented") }
 
     pub fn with_u16_length<R>(
         &mut self,
         op: impl FnOnce(&mut Self) -> Result<R, TlsError>,
-    ) -> Result<R, TlsError> {
-        let len_pos = self.len;
-        self.push_u16(0)?;
-        let start = self.len;
-
-        let r = op(self)?;
-
-        let len = (self.len() - start) as u16;
-        self.set_u16(len_pos, len)?;
-
-        Ok(r)
-    }
+    ) -> Result<R, TlsError> { panic!("STUB: not implemented") }
 
     pub fn with_u24_length<R>(
         &mut self,
         op: impl FnOnce(&mut Self) -> Result<R, TlsError>,
-    ) -> Result<R, TlsError> {
-        let len_pos = self.len;
-        self.push_u24(0)?;
-        let start = self.len;
-
-        let r = op(self)?;
-
-        let len = (self.len() - start) as u32;
-        self.set_u24(len_pos, len)?;
-
-        Ok(r)
-    }
+    ) -> Result<R, TlsError> { panic!("STUB: not implemented") }
 }
 
 impl AsRef<[u8]> for CryptoBuffer<'_> {
-    fn as_ref(&self) -> &[u8] {
-        self.as_slice()
-    }
+    fn as_ref(&self) -> &[u8] { panic!("STUB: not implemented") }
 }
 
 impl AsMut<[u8]> for CryptoBuffer<'_> {
-    fn as_mut(&mut self) -> &mut [u8] {
-        self.as_mut_slice()
-    }
+    fn as_mut(&mut self) -> &mut [u8] { panic!("STUB: not implemented") }
 }
 
 impl Buffer for CryptoBuffer<'_> {
-    fn extend_from_slice(&mut self, other: &[u8]) -> Result<(), Error> {
-        self.extend_internal(other).map_err(|_| Error)
-    }
+    fn extend_from_slice(&mut self, other: &[u8]) -> Result<(), Error> { panic!("STUB: not implemented") }
 
-    fn truncate(&mut self, len: usize) {
-        self.truncate_internal(len);
-    }
+    fn truncate(&mut self, len: usize) { panic!("STUB: not implemented") }
 }
 
 #[cfg(test)]

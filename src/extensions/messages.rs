@@ -15,7 +15,6 @@ use crate::extensions::{
     extension_group_macro::extension_group,
 };
 
-// Source: https://www.rfc-editor.org/rfc/rfc8446#section-4.2 table, rows marked with CH
 extension_group! {
     pub enum ClientHelloExtension<'a> {
         ServerName(ServerNameList<'a, 1>),
@@ -43,17 +42,15 @@ extension_group! {
     }
 }
 
-// Source: https://www.rfc-editor.org/rfc/rfc8446#section-4.2 table, rows marked with SH
 extension_group! {
     pub enum ServerHelloExtension<'a> {
         KeyShare(KeyShareServerHello<'a>),
         PreSharedKey(PreSharedKeyServerHello),
-        Cookie(Unimplemented<'a>), // temporary so we don't trip up on HelloRetryRequests
+        Cookie(Unimplemented<'a>), 
         SupportedVersions(SupportedVersionsServerHello)
     }
 }
 
-// Source: https://www.rfc-editor.org/rfc/rfc8446#section-4.2 table, rows marked with EE
 extension_group! {
     pub enum EncryptedExtensionsExtension<'a> {
         ServerName(ServerNameResponse),
@@ -68,7 +65,6 @@ extension_group! {
     }
 }
 
-// Source: https://www.rfc-editor.org/rfc/rfc8446#section-4.2 table, rows marked with CR
 extension_group! {
     pub enum CertificateRequestExtension<'a> {
         StatusRequest(Unimplemented<'a>),
@@ -81,7 +77,6 @@ extension_group! {
     }
 }
 
-// Source: https://www.rfc-editor.org/rfc/rfc8446#section-4.2 table, rows marked with CT
 extension_group! {
     pub enum CertificateExtension<'a> {
         StatusRequest(Unimplemented<'a>),
@@ -89,14 +84,12 @@ extension_group! {
     }
 }
 
-// Source: https://www.rfc-editor.org/rfc/rfc8446#section-4.2 table, rows marked with NST
 extension_group! {
     pub enum NewSessionTicketExtension<'a> {
         EarlyData(Unimplemented<'a>)
     }
 }
 
-// Source: https://www.rfc-editor.org/rfc/rfc8446#section-4.2 table, rows marked with HRR
 extension_group! {
     pub enum HelloRetryRequestExtension<'a> {
         KeyShare(Unimplemented<'a>),

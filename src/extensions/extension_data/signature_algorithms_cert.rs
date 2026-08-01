@@ -13,22 +13,7 @@ pub struct SignatureAlgorithmsCert<const N: usize> {
 }
 
 impl<const N: usize> SignatureAlgorithmsCert<N> {
-    pub fn parse(buf: &mut ParseBuffer) -> Result<Self, ParseError> {
-        let data_length = buf.read_u16()? as usize;
+    pub fn parse(buf: &mut ParseBuffer) -> Result<Self, ParseError> { panic!("STUB: not implemented") }
 
-        Ok(Self {
-            supported_signature_algorithms: buf
-                .read_list::<_, N>(data_length, SignatureScheme::parse)?,
-        })
-    }
-
-    pub fn encode(&self, buf: &mut CryptoBuffer) -> Result<(), TlsError> {
-        buf.with_u16_length(|buf| {
-            for &a in &self.supported_signature_algorithms {
-                buf.push_u16(a.as_u16())
-                    .map_err(|_| TlsError::EncodeError)?;
-            }
-            Ok(())
-        })
-    }
+    pub fn encode(&self, buf: &mut CryptoBuffer) -> Result<(), TlsError> { panic!("STUB: not implemented") }
 }

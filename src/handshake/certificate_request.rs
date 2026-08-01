@@ -10,22 +10,7 @@ pub struct CertificateRequestRef<'a> {
 }
 
 impl<'a> CertificateRequestRef<'a> {
-    pub fn parse(buf: &mut ParseBuffer<'a>) -> Result<CertificateRequestRef<'a>, TlsError> {
-        let request_context_len = buf
-            .read_u8()
-            .map_err(|_| TlsError::InvalidCertificateRequest)?;
-        let request_context = buf
-            .slice(request_context_len as usize)
-            .map_err(|_| TlsError::InvalidCertificateRequest)?;
-
-        // Validate extensions
-        let extensions = CertificateRequestExtension::parse_vector::<6>(buf)?;
-
-        unused(extensions);
-        Ok(Self {
-            request_context: request_context.as_slice(),
-        })
-    }
+    pub fn parse(buf: &mut ParseBuffer<'a>) -> Result<CertificateRequestRef<'a>, TlsError> { panic!("STUB: not implemented") }
 }
 
 #[derive(Debug)]
@@ -36,15 +21,5 @@ pub struct CertificateRequest {
 
 impl<'a> TryFrom<CertificateRequestRef<'a>> for CertificateRequest {
     type Error = TlsError;
-    fn try_from(cert: CertificateRequestRef<'a>) -> Result<Self, Self::Error> {
-        let mut request_context = Vec::new();
-        request_context
-            .extend_from_slice(cert.request_context)
-            .map_err(|_| {
-                error!("CertificateRequest: InsufficientSpace");
-                TlsError::InsufficientSpace
-            })?;
-
-        Ok(Self { request_context })
-    }
+    fn try_from(cert: CertificateRequestRef<'a>) -> Result<Self, Self::Error> { panic!("STUB: not implemented") }
 }

@@ -14,51 +14,13 @@ pub struct CertificateRef<'a> {
 }
 
 impl<'a> CertificateRef<'a> {
-    pub fn with_context(request_context: &'a [u8]) -> Self {
-        Self {
-            raw_entries: &[],
-            request_context,
-            entries: Vec::new(),
-        }
-    }
+    pub fn with_context(request_context: &'a [u8]) -> Self { panic!("STUB: not implemented") }
 
-    pub fn add(&mut self, entry: CertificateEntryRef<'a>) -> Result<(), TlsError> {
-        self.entries.push(entry).map_err(|_| {
-            error!("CertificateRef: InsufficientSpace");
-            TlsError::InsufficientSpace
-        })
-    }
+    pub fn add(&mut self, entry: CertificateEntryRef<'a>) -> Result<(), TlsError> { panic!("STUB: not implemented") }
 
-    pub fn parse(buf: &mut ParseBuffer<'a>) -> Result<Self, TlsError> {
-        let request_context_len = buf.read_u8().map_err(|_| TlsError::InvalidCertificate)?;
-        let request_context = buf
-            .slice(request_context_len as usize)
-            .map_err(|_| TlsError::InvalidCertificate)?;
-        let entries_len = buf.read_u24().map_err(|_| TlsError::InvalidCertificate)?;
-        let mut raw_entries = buf
-            .slice(entries_len as usize)
-            .map_err(|_| TlsError::InvalidCertificate)?;
+    pub fn parse(buf: &mut ParseBuffer<'a>) -> Result<Self, TlsError> { panic!("STUB: not implemented") }
 
-        let entries = CertificateEntryRef::parse_vector(&mut raw_entries)?;
-
-        Ok(Self {
-            raw_entries: raw_entries.as_slice(),
-            request_context: request_context.as_slice(),
-            entries,
-        })
-    }
-
-    pub(crate) fn encode(&self, buf: &mut CryptoBuffer<'_>) -> Result<(), TlsError> {
-        buf.with_u8_length(|buf| buf.extend_from_slice(self.request_context))?;
-        buf.with_u24_length(|buf| {
-            for entry in &self.entries {
-                entry.encode(buf)?;
-            }
-            Ok(())
-        })?;
-
-        Ok(())
-    }
+    pub(crate) fn encode(&self, buf: &mut CryptoBuffer<'_>) -> Result<(), TlsError> { panic!("STUB: not implemented") }
 }
 
 #[derive(Debug)]
@@ -69,62 +31,17 @@ pub enum CertificateEntryRef<'a> {
 }
 
 impl<'a> CertificateEntryRef<'a> {
-    pub fn parse(buf: &mut ParseBuffer<'a>) -> Result<Self, TlsError> {
-        let entry_len = buf
-            .read_u24()
-            .map_err(|_| TlsError::InvalidCertificateEntry)?;
-        let cert = buf
-            .slice(entry_len as usize)
-            .map_err(|_| TlsError::InvalidCertificateEntry)?;
-
-        let entry = CertificateEntryRef::X509(cert.as_slice());
-
-        // Validate extensions
-        CertificateExtension::parse_vector::<2>(buf)?;
-
-        Ok(entry)
-    }
+    pub fn parse(buf: &mut ParseBuffer<'a>) -> Result<Self, TlsError> { panic!("STUB: not implemented") }
 
     pub fn parse_vector<const N: usize>(
         buf: &mut ParseBuffer<'a>,
-    ) -> Result<Vec<Self, N>, TlsError> {
-        let mut result = Vec::new();
+    ) -> Result<Vec<Self, N>, TlsError> { panic!("STUB: not implemented") }
 
-        while !buf.is_empty() {
-            result
-                .push(Self::parse(buf)?)
-                .map_err(|_| TlsError::DecodeError)?;
-        }
-
-        Ok(result)
-    }
-
-    pub(crate) fn encode(&self, buf: &mut CryptoBuffer<'_>) -> Result<(), TlsError> {
-        match *self {
-            CertificateEntryRef::RawPublicKey(_key) => {
-                todo!("ASN1_subjectPublicKeyInfo encoding?");
-                // buf.with_u24_length(|buf| buf.extend_from_slice(key))?;
-            }
-            CertificateEntryRef::X509(cert) => {
-                buf.with_u24_length(|buf| buf.extend_from_slice(cert))?;
-            }
-        }
-
-        // Zero extensions for now
-        buf.push_u16(0)?;
-        Ok(())
-    }
+    pub(crate) fn encode(&self, buf: &mut CryptoBuffer<'_>) -> Result<(), TlsError> { panic!("STUB: not implemented") }
 }
 
 impl<'a, D: AsRef<[u8]>> From<&'a crate::config::Certificate<D>> for CertificateEntryRef<'a> {
-    fn from(cert: &'a crate::config::Certificate<D>) -> Self {
-        match cert {
-            crate::config::Certificate::X509(data) => CertificateEntryRef::X509(data.as_ref()),
-            crate::config::Certificate::RawPublicKey(data) => {
-                CertificateEntryRef::RawPublicKey(data.as_ref())
-            }
-        }
-    }
+    fn from(cert: &'a crate::config::Certificate<D>) -> Self { panic!("STUB: not implemented") }
 }
 
 #[derive(Debug)]
@@ -135,40 +52,15 @@ pub struct Certificate<const N: usize> {
 }
 
 impl<const N: usize> Certificate<N> {
-    pub fn request_context(&self) -> &[u8] {
-        &self.request_context[..]
-    }
+    pub fn request_context(&self) -> &[u8] { panic!("STUB: not implemented") }
 }
 
 impl<'a, const N: usize> TryFrom<CertificateRef<'a>> for Certificate<N> {
     type Error = TlsError;
-    fn try_from(cert: CertificateRef<'a>) -> Result<Self, Self::Error> {
-        let mut request_context = Vec::new();
-        request_context
-            .extend_from_slice(cert.request_context)
-            .map_err(|_| TlsError::OutOfMemory)?;
-        let mut entries_data = Vec::new();
-        entries_data
-            .extend_from_slice(cert.raw_entries)
-            .map_err(|_| TlsError::OutOfMemory)?;
-
-        Ok(Self {
-            request_context,
-            entries_data,
-        })
-    }
+    fn try_from(cert: CertificateRef<'a>) -> Result<Self, Self::Error> { panic!("STUB: not implemented") }
 }
 
 impl<'a, const N: usize> TryFrom<&'a Certificate<N>> for CertificateRef<'a> {
     type Error = TlsError;
-    fn try_from(cert: &'a Certificate<N>) -> Result<Self, Self::Error> {
-        let request_context = cert.request_context();
-        let entries =
-            CertificateEntryRef::parse_vector(&mut ParseBuffer::from(&cert.entries_data[..]))?;
-        Ok(Self {
-            raw_entries: &cert.entries_data[..],
-            request_context,
-            entries,
-        })
-    }
+    fn try_from(cert: &'a Certificate<N>) -> Result<Self, Self::Error> { panic!("STUB: not implemented") }
 }

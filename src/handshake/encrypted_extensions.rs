@@ -12,8 +12,5 @@ pub struct EncryptedExtensions<'a> {
 }
 
 impl<'a> EncryptedExtensions<'a> {
-    pub fn parse(buf: &mut ParseBuffer<'a>) -> Result<EncryptedExtensions<'a>, TlsError> {
-        EncryptedExtensionsExtension::parse_vector::<16>(buf)?;
-        Ok(EncryptedExtensions { _todo: PhantomData })
-    }
+    pub fn parse(buf: &mut ParseBuffer<'a>) -> Result<EncryptedExtensions<'a>, TlsError> { panic!("STUB: not implemented") }
 }

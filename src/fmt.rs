@@ -207,9 +207,7 @@ impl<T> Try for Option<T> {
     type Error = NoneError;
 
     #[inline]
-    fn into_result(self) -> Result<T, NoneError> {
-        self.ok_or(NoneError)
-    }
+    fn into_result(self) -> Result<T, NoneError> { panic!("STUB: not implemented") }
 }
 
 impl<T, E> Try for Result<T, E> {
@@ -217,7 +215,5 @@ impl<T, E> Try for Result<T, E> {
     type Error = E;
 
     #[inline]
-    fn into_result(self) -> Self {
-        self
-    }
+    fn into_result(self) -> Self { panic!("STUB: not implemented") }
 }

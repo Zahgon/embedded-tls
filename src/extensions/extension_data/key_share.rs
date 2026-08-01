@@ -11,13 +11,9 @@ use crate::parse_buffer::{ParseBuffer, ParseError};
 pub struct KeyShareServerHello<'a>(pub KeyShareEntry<'a>);
 
 impl<'a> KeyShareServerHello<'a> {
-    pub fn parse(buf: &mut ParseBuffer<'a>) -> Result<Self, ParseError> {
-        Ok(KeyShareServerHello(KeyShareEntry::parse(buf)?))
-    }
+    pub fn parse(buf: &mut ParseBuffer<'a>) -> Result<Self, ParseError> { panic!("STUB: not implemented") }
 
-    pub fn encode(&self, buf: &mut CryptoBuffer) -> Result<(), TlsError> {
-        self.0.encode(buf)
-    }
+    pub fn encode(&self, buf: &mut CryptoBuffer) -> Result<(), TlsError> { panic!("STUB: not implemented") }
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -27,21 +23,9 @@ pub struct KeyShareClientHello<'a, const N: usize> {
 }
 
 impl<'a, const N: usize> KeyShareClientHello<'a, N> {
-    pub fn parse(buf: &mut ParseBuffer<'a>) -> Result<Self, ParseError> {
-        let len = buf.read_u16()? as usize;
-        Ok(KeyShareClientHello {
-            client_shares: buf.read_list(len, KeyShareEntry::parse)?,
-        })
-    }
+    pub fn parse(buf: &mut ParseBuffer<'a>) -> Result<Self, ParseError> { panic!("STUB: not implemented") }
 
-    pub fn encode(&self, buf: &mut CryptoBuffer) -> Result<(), TlsError> {
-        buf.with_u16_length(|buf| {
-            for client_share in &self.client_shares {
-                client_share.encode(buf)?;
-            }
-            Ok(())
-        })
-    }
+    pub fn encode(&self, buf: &mut CryptoBuffer) -> Result<(), TlsError> { panic!("STUB: not implemented") }
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -52,15 +36,9 @@ pub struct KeyShareHelloRetryRequest {
 
 #[allow(dead_code)]
 impl KeyShareHelloRetryRequest {
-    pub fn parse(buf: &mut ParseBuffer) -> Result<Self, ParseError> {
-        Ok(Self {
-            selected_group: NamedGroup::parse(buf)?,
-        })
-    }
+    pub fn parse(buf: &mut ParseBuffer) -> Result<Self, ParseError> { panic!("STUB: not implemented") }
 
-    pub fn encode(&self, buf: &mut CryptoBuffer) -> Result<(), TlsError> {
-        self.selected_group.encode(buf)
-    }
+    pub fn encode(&self, buf: &mut CryptoBuffer) -> Result<(), TlsError> { panic!("STUB: not implemented") }
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -71,24 +49,9 @@ pub struct KeyShareEntry<'a> {
 }
 
 impl<'a> KeyShareEntry<'a> {
-    pub fn parse(buf: &mut ParseBuffer<'a>) -> Result<Self, ParseError> {
-        let group = NamedGroup::parse(buf)?;
+    pub fn parse(buf: &mut ParseBuffer<'a>) -> Result<Self, ParseError> { panic!("STUB: not implemented") }
 
-        let opaque_len = buf.read_u16()?;
-        let opaque = buf.slice(opaque_len as usize)?;
-
-        Ok(Self {
-            group,
-            opaque: opaque.as_slice(),
-        })
-    }
-
-    pub fn encode(&self, buf: &mut CryptoBuffer) -> Result<(), TlsError> {
-        self.group.encode(buf)?;
-
-        buf.with_u16_length(|buf| buf.extend_from_slice(self.opaque))
-            .map_err(|_| TlsError::EncodeError)
-    }
+    pub fn encode(&self, buf: &mut CryptoBuffer) -> Result<(), TlsError> { panic!("STUB: not implemented") }
 }
 
 #[cfg(test)]
@@ -109,8 +72,8 @@ mod tests {
     fn test_parse_empty() {
         setup();
         let buffer = [
-            0x00, 0x17, // Secp256r1
-            0x00, 0x00, // key_exchange length = 0 bytes
+            0x00, 0x17, 
+            0x00, 0x00, 
         ];
         let result = KeyShareEntry::parse(&mut ParseBuffer::new(&buffer)).unwrap();
 
@@ -122,8 +85,8 @@ mod tests {
     fn test_parse() {
         setup();
         let buffer = [
-            0x00, 0x17, // Secp256r1
-            0x00, 0x02, // key_exchange length = 2 bytes
+            0x00, 0x17, 
+            0x00, 0x02, 
             0xAA, 0xBB,
         ];
         let result = KeyShareEntry::parse(&mut ParseBuffer::new(&buffer)).unwrap();

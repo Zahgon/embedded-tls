@@ -10,13 +10,9 @@ use heapless::Vec;
 pub struct ProtocolVersion(u16);
 
 impl ProtocolVersion {
-    pub fn encode(self, buf: &mut CryptoBuffer) -> Result<(), TlsError> {
-        buf.push_u16(self.0).map_err(|_| TlsError::EncodeError)
-    }
+    pub fn encode(self, buf: &mut CryptoBuffer) -> Result<(), TlsError> { panic!("STUB: not implemented") }
 
-    pub fn parse(buf: &mut ParseBuffer) -> Result<Self, ParseError> {
-        buf.read_u16().map(Self)
-    }
+    pub fn parse(buf: &mut ParseBuffer) -> Result<Self, ParseError> { panic!("STUB: not implemented") }
 }
 
 pub const TLS13: ProtocolVersion = ProtocolVersion(0x0304);
@@ -28,22 +24,9 @@ pub struct SupportedVersionsClientHello<const N: usize> {
 }
 
 impl<const N: usize> SupportedVersionsClientHello<N> {
-    pub fn parse(buf: &mut ParseBuffer) -> Result<Self, ParseError> {
-        let data_length = buf.read_u8()? as usize;
+    pub fn parse(buf: &mut ParseBuffer) -> Result<Self, ParseError> { panic!("STUB: not implemented") }
 
-        Ok(Self {
-            versions: buf.read_list::<_, N>(data_length, ProtocolVersion::parse)?,
-        })
-    }
-
-    pub fn encode(&self, buf: &mut CryptoBuffer) -> Result<(), TlsError> {
-        buf.with_u8_length(|buf| {
-            for v in &self.versions {
-                v.encode(buf)?;
-            }
-            Ok(())
-        })
-    }
+    pub fn encode(&self, buf: &mut CryptoBuffer) -> Result<(), TlsError> { panic!("STUB: not implemented") }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -53,13 +36,7 @@ pub struct SupportedVersionsServerHello {
 }
 
 impl SupportedVersionsServerHello {
-    pub fn parse(buf: &mut ParseBuffer) -> Result<Self, ParseError> {
-        Ok(Self {
-            selected_version: ProtocolVersion::parse(buf)?,
-        })
-    }
+    pub fn parse(buf: &mut ParseBuffer) -> Result<Self, ParseError> { panic!("STUB: not implemented") }
 
-    pub fn encode(self, buf: &mut CryptoBuffer) -> Result<(), TlsError> {
-        self.selected_version.encode(buf)
-    }
+    pub fn encode(self, buf: &mut CryptoBuffer) -> Result<(), TlsError> { panic!("STUB: not implemented") }
 }

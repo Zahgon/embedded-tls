@@ -26,53 +26,21 @@ pub(crate) struct WriteBufferBorrowMut<'a> {
 }
 
 impl<'a> WriteBuffer<'a> {
-    pub fn new(buffer: &'a mut [u8]) -> Self {
-        debug_assert!(
-            buffer.len() > TLS_RECORD_OVERHEAD,
-            "The write buffer must be sufficiently large to include the tls record overhead"
-        );
-        Self {
-            buffer,
-            pos: 0,
-            current_header: None,
-        }
-    }
+    pub fn new(buffer: &'a mut [u8]) -> Self { panic!("STUB: not implemented") }
 
-    pub(crate) fn reborrow_mut(&mut self) -> WriteBufferBorrowMut<'_> {
-        WriteBufferBorrowMut {
-            buffer: self.buffer,
-            pos: &mut self.pos,
-            current_header: &mut self.current_header,
-        }
-    }
+    pub(crate) fn reborrow_mut(&mut self) -> WriteBufferBorrowMut<'_> { panic!("STUB: not implemented") }
 
-    pub(crate) fn reborrow(&self) -> WriteBufferBorrow<'_> {
-        WriteBufferBorrow {
-            buffer: self.buffer,
-            pos: &self.pos,
-            current_header: &self.current_header,
-        }
-    }
+    pub(crate) fn reborrow(&self) -> WriteBufferBorrow<'_> { panic!("STUB: not implemented") }
 
-    pub fn is_full(&self) -> bool {
-        self.reborrow().is_full()
-    }
+    pub fn is_full(&self) -> bool { panic!("STUB: not implemented") }
 
-    pub fn append(&mut self, buf: &[u8]) -> usize {
-        self.reborrow_mut().append(buf)
-    }
+    pub fn append(&mut self, buf: &[u8]) -> usize { panic!("STUB: not implemented") }
 
-    pub fn is_empty(&self) -> bool {
-        self.reborrow().is_empty()
-    }
+    pub fn is_empty(&self) -> bool { panic!("STUB: not implemented") }
 
-    pub fn contains(&self, header: ClientRecordHeader) -> bool {
-        self.reborrow().contains(header)
-    }
+    pub fn contains(&self, header: ClientRecordHeader) -> bool { panic!("STUB: not implemented") }
 
-    pub(crate) fn start_record(&mut self, header: ClientRecordHeader) -> Result<(), TlsError> {
-        self.reborrow_mut().start_record(header)
-    }
+    pub(crate) fn start_record(&mut self, header: ClientRecordHeader) -> Result<(), TlsError> { panic!("STUB: not implemented") }
 
     pub(crate) fn close_record<CipherSuite>(
         &mut self,
@@ -80,14 +48,7 @@ impl<'a> WriteBuffer<'a> {
     ) -> Result<&[u8], TlsError>
     where
         CipherSuite: TlsCipherSuite,
-    {
-        close_record(
-            self.buffer,
-            &mut self.pos,
-            &mut self.current_header,
-            write_key_schedule,
-        )
-    }
+    { panic!("STUB: not implemented") }
 
     pub fn write_record<CipherSuite>(
         &mut self,
@@ -97,77 +58,35 @@ impl<'a> WriteBuffer<'a> {
     ) -> Result<&[u8], TlsError>
     where
         CipherSuite: TlsCipherSuite,
-    {
-        write_record(
-            self.buffer,
-            &mut self.pos,
-            &mut self.current_header,
-            record,
-            write_key_schedule,
-            read_key_schedule,
-        )
-    }
+    { panic!("STUB: not implemented") }
 }
 
 impl WriteBufferBorrow<'_> {
-    fn max_block_size(&self) -> usize {
-        self.buffer.len() - TLS_RECORD_OVERHEAD
-    }
+    fn max_block_size(&self) -> usize { panic!("STUB: not implemented") }
 
-    pub fn is_full(&self) -> bool {
-        *self.pos == self.max_block_size()
-    }
+    pub fn is_full(&self) -> bool { panic!("STUB: not implemented") }
 
-    pub fn len(&self) -> usize {
-        *self.pos
-    }
+    pub fn len(&self) -> usize { panic!("STUB: not implemented") }
 
-    pub fn is_empty(&self) -> bool {
-        self.len() == 0
-    }
+    pub fn is_empty(&self) -> bool { panic!("STUB: not implemented") }
 
-    pub fn space(&self) -> usize {
-        self.max_block_size() - *self.pos
-    }
+    pub fn space(&self) -> usize { panic!("STUB: not implemented") }
 
-    pub fn contains(&self, header: ClientRecordHeader) -> bool {
-        self.current_header.as_ref() == Some(&header)
-    }
+    pub fn contains(&self, header: ClientRecordHeader) -> bool { panic!("STUB: not implemented") }
 }
 
 impl WriteBufferBorrowMut<'_> {
-    fn reborrow(&self) -> WriteBufferBorrow<'_> {
-        WriteBufferBorrow {
-            buffer: self.buffer,
-            pos: self.pos,
-            current_header: self.current_header,
-        }
-    }
+    fn reborrow(&self) -> WriteBufferBorrow<'_> { panic!("STUB: not implemented") }
 
-    pub fn is_full(&self) -> bool {
-        self.reborrow().is_full()
-    }
+    pub fn is_full(&self) -> bool { panic!("STUB: not implemented") }
 
-    pub fn is_empty(&self) -> bool {
-        self.reborrow().is_empty()
-    }
+    pub fn is_empty(&self) -> bool { panic!("STUB: not implemented") }
 
-    pub fn contains(&self, header: ClientRecordHeader) -> bool {
-        self.reborrow().contains(header)
-    }
+    pub fn contains(&self, header: ClientRecordHeader) -> bool { panic!("STUB: not implemented") }
 
-    pub fn append(&mut self, buf: &[u8]) -> usize {
-        let buffered = usize::min(buf.len(), self.reborrow().space());
-        if buffered > 0 {
-            self.buffer[*self.pos..*self.pos + buffered].copy_from_slice(&buf[..buffered]);
-            *self.pos += buffered;
-        }
-        buffered
-    }
+    pub fn append(&mut self, buf: &[u8]) -> usize { panic!("STUB: not implemented") }
 
-    pub(crate) fn start_record(&mut self, header: ClientRecordHeader) -> Result<(), TlsError> {
-        start_record(self.buffer, self.pos, self.current_header, header)
-    }
+    pub(crate) fn start_record(&mut self, header: ClientRecordHeader) -> Result<(), TlsError> { panic!("STUB: not implemented") }
 
     pub fn close_record<CipherSuite>(
         &mut self,
@@ -175,14 +94,7 @@ impl WriteBufferBorrowMut<'_> {
     ) -> Result<&[u8], TlsError>
     where
         CipherSuite: TlsCipherSuite,
-    {
-        close_record(
-            self.buffer,
-            self.pos,
-            self.current_header,
-            write_key_schedule,
-        )
-    }
+    { panic!("STUB: not implemented") }
 }
 
 fn start_record(
@@ -190,34 +102,13 @@ fn start_record(
     pos: &mut usize,
     current_header: &mut Option<ClientRecordHeader>,
     header: ClientRecordHeader,
-) -> Result<(), TlsError> {
-    debug_assert!(current_header.is_none());
-
-    debug!("start_record({:?})", header);
-    *current_header = Some(header);
-
-    with_buffer(buffer, pos, |mut buf| {
-        header.encode(&mut buf)?;
-        buf.push_u16(0)?;
-        Ok(buf.rewind())
-    })
-}
+) -> Result<(), TlsError> { panic!("STUB: not implemented") }
 
 fn with_buffer(
     buffer: &mut [u8],
     pos: &mut usize,
     op: impl FnOnce(CryptoBuffer) -> Result<CryptoBuffer, TlsError>,
-) -> Result<(), TlsError> {
-    let buf = CryptoBuffer::wrap_with_pos(buffer, *pos);
-
-    match op(buf) {
-        Ok(buf) => {
-            *pos = buf.len();
-            Ok(())
-        }
-        Err(err) => Err(err),
-    }
-}
+) -> Result<(), TlsError> { panic!("STUB: not implemented") }
 
 fn close_record<'a, CipherSuite>(
     buffer: &'a mut [u8],
@@ -227,34 +118,7 @@ fn close_record<'a, CipherSuite>(
 ) -> Result<&'a [u8], TlsError>
 where
     CipherSuite: TlsCipherSuite,
-{
-    const HEADER_SIZE: usize = 5;
-
-    let header = current_header.take().unwrap();
-    with_buffer(buffer, pos, |mut buf| {
-        if !header.is_encrypted() {
-            return Ok(buf);
-        }
-
-        buf.push(header.trailer_content_type() as u8)
-            .map_err(|_| TlsError::EncodeError)?;
-
-        let mut buf = buf.offset(HEADER_SIZE);
-        encrypt(write_key_schedule, &mut buf)?;
-        Ok(buf.rewind())
-    })?;
-    let [upper, lower] = ((*pos - HEADER_SIZE) as u16).to_be_bytes();
-
-    buffer[3] = upper;
-    buffer[4] = lower;
-
-    let slice = &buffer[..*pos];
-
-    *pos = 0;
-    *current_header = None;
-
-    Ok(slice)
-}
+{ panic!("STUB: not implemented") }
 
 fn write_record<'a, CipherSuite>(
     buffer: &'a mut [u8],
@@ -266,22 +130,4 @@ fn write_record<'a, CipherSuite>(
 ) -> Result<&'a [u8], TlsError>
 where
     CipherSuite: TlsCipherSuite,
-{
-    if current_header.is_some() {
-        return Err(TlsError::InternalError);
-    }
-
-    start_record(buffer, pos, current_header, record.header())?;
-    with_buffer(buffer, pos, |buf| {
-        let mut buf = buf.forward();
-        record.encode_payload(&mut buf)?;
-
-        let transcript = read_key_schedule
-            .ok_or(TlsError::InternalError)?
-            .transcript_hash();
-
-        record.finish_record(&mut buf, transcript, write_key_schedule)?;
-        Ok(buf.rewind())
-    })?;
-    close_record(buffer, pos, current_header, write_key_schedule)
-}
+{ panic!("STUB: not implemented") }

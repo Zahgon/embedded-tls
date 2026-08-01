@@ -13,34 +13,9 @@ pub struct PreSharedKeyClientHello<'a, const N: usize> {
 }
 
 impl<const N: usize> PreSharedKeyClientHello<'_, N> {
-    pub fn parse(_buf: &mut ParseBuffer) -> Result<Self, ParseError> {
-        unimplemented!()
-    }
+    pub fn parse(_buf: &mut ParseBuffer) -> Result<Self, ParseError> { panic!("STUB: not implemented") }
 
-    pub fn encode(&self, buf: &mut CryptoBuffer) -> Result<(), TlsError> {
-        buf.with_u16_length(|buf| {
-            for identity in &self.identities {
-                buf.with_u16_length(|buf| buf.extend_from_slice(identity))
-                    .map_err(|_| TlsError::EncodeError)?;
-
-                // NOTE: No support for ticket age, set to 0 as recommended by RFC
-                buf.push_u32(0).map_err(|_| TlsError::EncodeError)?;
-            }
-            Ok(())
-        })
-        .map_err(|_| TlsError::EncodeError)?;
-
-        // NOTE: We encode binders later after computing the transcript.
-        let binders_len = (1 + self.hash_size) * self.identities.len();
-        buf.push_u16(binders_len as u16)
-            .map_err(|_| TlsError::EncodeError)?;
-
-        for _ in 0..binders_len {
-            buf.push(0).map_err(|_| TlsError::EncodeError)?;
-        }
-
-        Ok(())
-    }
+    pub fn encode(&self, buf: &mut CryptoBuffer) -> Result<(), TlsError> { panic!("STUB: not implemented") }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -50,14 +25,7 @@ pub struct PreSharedKeyServerHello {
 }
 
 impl PreSharedKeyServerHello {
-    pub fn parse(buf: &mut ParseBuffer) -> Result<Self, ParseError> {
-        Ok(Self {
-            selected_identity: buf.read_u16()?,
-        })
-    }
+    pub fn parse(buf: &mut ParseBuffer) -> Result<Self, ParseError> { panic!("STUB: not implemented") }
 
-    pub fn encode(self, buf: &mut CryptoBuffer) -> Result<(), TlsError> {
-        buf.push_u16(self.selected_identity)
-            .map_err(|_| TlsError::EncodeError)
-    }
+    pub fn encode(self, buf: &mut CryptoBuffer) -> Result<(), TlsError> { panic!("STUB: not implemented") }
 }

@@ -1,54 +1,14 @@
 #![cfg_attr(not(any(test, feature = "std")), no_std)]
-#![doc = include_str!("../README.md")]
+
 #![warn(clippy::pedantic)]
 #![allow(
     clippy::module_name_repetitions,
     clippy::cast_possible_truncation,
     clippy::cast_sign_loss,
-    clippy::missing_errors_doc // TODO
+    clippy::missing_errors_doc 
 )]
 #![cfg_attr(docsrs, feature(doc_cfg))]
 
-/*!
-# Example
-
-```
-use embedded_tls::*;
-use embedded_io_adapters::tokio_1::FromTokio;
-use rand::rngs::OsRng;
-use tokio::net::TcpStream;
-
-#[tokio::main]
-async fn main() {
-    let stream = TcpStream::connect("google.com:443")
-        .await
-        .expect("error creating TCP connection");
-
-    println!("TCP connection opened");
-    let mut read_record_buffer = [0; 16384];
-    let mut write_record_buffer = [0; 16384];
-    let config = TlsConfig::new().with_server_name("google.com").enable_rsa_signatures();
-    let mut tls = TlsConnection::new(
-        FromTokio::new(stream),
-        &mut read_record_buffer,
-        &mut write_record_buffer,
-    );
-
-    // Allows disabling cert verification, in case you are using PSK and don't need it, or are just testing.
-    // otherwise, use embedded_tls::webpki::CertVerifier, which only works on std for now.
-    tls.open(TlsContext::new(
-        &config,
-        UnsecureProvider::new::<Aes128GcmSha256>(OsRng),
-    ))
-    .await
-    .expect("error establishing TLS connection");
-
-    println!("TLS session opened");
-}
-```
-*/
-
-// This mod MUST go first, so that the others see its macros.
 pub(crate) mod fmt;
 
 use parse_buffer::ParseError;
@@ -130,20 +90,11 @@ pub enum TlsError {
 }
 
 impl embedded_io::Error for TlsError {
-    fn kind(&self) -> embedded_io::ErrorKind {
-        if let Self::Io(k) = self {
-            *k
-        } else {
-            error!("TLS error: {:?}", self);
-            embedded_io::ErrorKind::Other
-        }
-    }
+    fn kind(&self) -> embedded_io::ErrorKind { panic!("STUB: not implemented") }
 }
 
 impl core::fmt::Display for TlsError {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        write!(f, "{self:?}")
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { panic!("STUB: not implemented") }
 }
 
 impl core::error::Error for TlsError {}
@@ -154,18 +105,8 @@ mod stdlib {
 
     use std::time::SystemTime;
     impl TlsClock for SystemTime {
-        fn now() -> Option<u64> {
-            Some(
-                SystemTime::now()
-                    .duration_since(SystemTime::UNIX_EPOCH)
-                    .unwrap()
-                    .as_secs(),
-            )
-        }
+        fn now() -> Option<u64> { panic!("STUB: not implemented") }
     }
 }
 
-/// An internal function to mark an unused value.
-///
-/// All calls to this should be removed before 1.x.
-fn unused<T>(_: T) {}
+fn unused<T>(_: T) { panic!("STUB: not implemented") }

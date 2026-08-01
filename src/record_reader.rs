@@ -10,68 +10,36 @@ use crate::{
 
 pub struct RecordReader<'a> {
     pub(crate) buf: &'a mut [u8],
-    /// The number of decoded bytes in the buffer
+    
     decoded: usize,
-    /// The number of read but not yet decoded bytes in the buffer
+    
     pending: usize,
 }
 
 pub struct RecordReaderBorrowMut<'a> {
     pub(crate) buf: &'a mut [u8],
-    /// The number of decoded bytes in the buffer
+    
     decoded: &'a mut usize,
-    /// The number of read but not yet decoded bytes in the buffer
+    
     pending: &'a mut usize,
 }
 
 impl<'a> RecordReader<'a> {
-    pub fn new(buf: &'a mut [u8]) -> Self {
-        if buf.len() < 16640 {
-            warn!("Read buffer is smaller than 16640 bytes, which may cause problems!");
-        }
-        Self {
-            buf,
-            decoded: 0,
-            pending: 0,
-        }
-    }
+    pub fn new(buf: &'a mut [u8]) -> Self { panic!("STUB: not implemented") }
 
-    pub fn reborrow_mut(&mut self) -> RecordReaderBorrowMut<'_> {
-        RecordReaderBorrowMut {
-            buf: self.buf,
-            decoded: &mut self.decoded,
-            pending: &mut self.pending,
-        }
-    }
+    pub fn reborrow_mut(&mut self) -> RecordReaderBorrowMut<'_> { panic!("STUB: not implemented") }
 
     pub async fn read<'m, CipherSuite: TlsCipherSuite>(
         &'m mut self,
         transport: &mut impl AsyncRead,
         key_schedule: &mut ReadKeySchedule<CipherSuite>,
-    ) -> Result<ServerRecord<'m, CipherSuite>, TlsError> {
-        read(
-            self.buf,
-            &mut self.decoded,
-            &mut self.pending,
-            transport,
-            key_schedule,
-        )
-        .await
-    }
+    ) -> Result<ServerRecord<'m, CipherSuite>, TlsError> { panic!("STUB: not implemented") }
 
     pub fn read_blocking<'m, CipherSuite: TlsCipherSuite>(
         &'m mut self,
         transport: &mut impl BlockingRead,
         key_schedule: &mut ReadKeySchedule<CipherSuite>,
-    ) -> Result<ServerRecord<'m, CipherSuite>, TlsError> {
-        read_blocking(
-            self.buf,
-            &mut self.decoded,
-            &mut self.pending,
-            transport,
-            key_schedule,
-        )
-    }
+    ) -> Result<ServerRecord<'m, CipherSuite>, TlsError> { panic!("STUB: not implemented") }
 }
 
 impl RecordReaderBorrowMut<'_> {
@@ -79,30 +47,13 @@ impl RecordReaderBorrowMut<'_> {
         &'m mut self,
         transport: &mut impl AsyncRead,
         key_schedule: &mut ReadKeySchedule<CipherSuite>,
-    ) -> Result<ServerRecord<'m, CipherSuite>, TlsError> {
-        read(
-            self.buf,
-            self.decoded,
-            self.pending,
-            transport,
-            key_schedule,
-        )
-        .await
-    }
+    ) -> Result<ServerRecord<'m, CipherSuite>, TlsError> { panic!("STUB: not implemented") }
 
     pub fn read_blocking<'m, CipherSuite: TlsCipherSuite>(
         &'m mut self,
         transport: &mut impl BlockingRead,
         key_schedule: &mut ReadKeySchedule<CipherSuite>,
-    ) -> Result<ServerRecord<'m, CipherSuite>, TlsError> {
-        read_blocking(
-            self.buf,
-            self.decoded,
-            self.pending,
-            transport,
-            key_schedule,
-        )
-    }
+    ) -> Result<ServerRecord<'m, CipherSuite>, TlsError> { panic!("STUB: not implemented") }
 }
 
 pub async fn read<'m, CipherSuite: TlsCipherSuite>(
@@ -111,18 +62,7 @@ pub async fn read<'m, CipherSuite: TlsCipherSuite>(
     pending: &mut usize,
     transport: &mut impl AsyncRead,
     key_schedule: &mut ReadKeySchedule<CipherSuite>,
-) -> Result<ServerRecord<'m, CipherSuite>, TlsError> {
-    let header: RecordHeader = next_record_header(transport).await?;
-
-    advance(buf, decoded, pending, transport, header.content_length()).await?;
-    consume(
-        buf,
-        decoded,
-        pending,
-        header,
-        key_schedule.transcript_hash(),
-    )
-}
+) -> Result<ServerRecord<'m, CipherSuite>, TlsError> { panic!("STUB: not implemented") }
 
 pub fn read_blocking<'m, CipherSuite: TlsCipherSuite>(
     buf: &'m mut [u8],
@@ -130,51 +70,13 @@ pub fn read_blocking<'m, CipherSuite: TlsCipherSuite>(
     pending: &mut usize,
     transport: &mut impl BlockingRead,
     key_schedule: &mut ReadKeySchedule<CipherSuite>,
-) -> Result<ServerRecord<'m, CipherSuite>, TlsError> {
-    let header: RecordHeader = next_record_header_blocking(transport)?;
+) -> Result<ServerRecord<'m, CipherSuite>, TlsError> { panic!("STUB: not implemented") }
 
-    advance_blocking(buf, decoded, pending, transport, header.content_length())?;
-    consume(
-        buf,
-        decoded,
-        pending,
-        header,
-        key_schedule.transcript_hash(),
-    )
-}
-
-async fn next_record_header(transport: &mut impl AsyncRead) -> Result<RecordHeader, TlsError> {
-    let mut buf: [u8; RecordHeader::LEN] = [0; RecordHeader::LEN];
-    let mut total_read: usize = 0;
-    while total_read != RecordHeader::LEN {
-        let read: usize = transport
-            .read(&mut buf[total_read..])
-            .await
-            .map_err(|e| TlsError::Io(e.kind()))?;
-        if read == 0 {
-            return Err(TlsError::IoError);
-        }
-        total_read += read;
-    }
-    RecordHeader::decode(buf)
-}
+async fn next_record_header(transport: &mut impl AsyncRead) -> Result<RecordHeader, TlsError> { panic!("STUB: not implemented") }
 
 fn next_record_header_blocking(
     transport: &mut impl BlockingRead,
-) -> Result<RecordHeader, TlsError> {
-    let mut buf: [u8; RecordHeader::LEN] = [0; RecordHeader::LEN];
-    let mut total_read: usize = 0;
-    while total_read != RecordHeader::LEN {
-        let read: usize = transport
-            .read(&mut buf[total_read..])
-            .map_err(|e| TlsError::Io(e.kind()))?;
-        if read == 0 {
-            return Err(TlsError::IoError);
-        }
-        total_read += read;
-    }
-    RecordHeader::decode(buf)
-}
+) -> Result<RecordHeader, TlsError> { panic!("STUB: not implemented") }
 
 async fn advance(
     buf: &mut [u8],
@@ -182,24 +84,7 @@ async fn advance(
     pending: &mut usize,
     transport: &mut impl AsyncRead,
     amount: usize,
-) -> Result<(), TlsError> {
-    ensure_contiguous(buf, decoded, pending, amount)?;
-
-    let mut remain: usize = amount;
-    while *pending < amount {
-        let read = transport
-            .read(&mut buf[*decoded + *pending..][..remain])
-            .await
-            .map_err(|e| TlsError::Io(e.kind()))?;
-        if read == 0 {
-            return Err(TlsError::IoError);
-        }
-        remain -= read;
-        *pending += read;
-    }
-
-    Ok(())
-}
+) -> Result<(), TlsError> { panic!("STUB: not implemented") }
 
 fn advance_blocking(
     buf: &mut [u8],
@@ -207,23 +92,7 @@ fn advance_blocking(
     pending: &mut usize,
     transport: &mut impl BlockingRead,
     amount: usize,
-) -> Result<(), TlsError> {
-    ensure_contiguous(buf, decoded, pending, amount)?;
-
-    let mut remain: usize = amount;
-    while *pending < amount {
-        let read = transport
-            .read(&mut buf[*decoded + *pending..][..remain])
-            .map_err(|e| TlsError::Io(e.kind()))?;
-        if read == 0 {
-            return Err(TlsError::IoError);
-        }
-        remain -= read;
-        *pending += read;
-    }
-
-    Ok(())
-}
+) -> Result<(), TlsError> { panic!("STUB: not implemented") }
 
 fn consume<'m, CipherSuite: TlsCipherSuite>(
     buf: &'m mut [u8],
@@ -231,38 +100,14 @@ fn consume<'m, CipherSuite: TlsCipherSuite>(
     pending: &mut usize,
     header: RecordHeader,
     digest: &mut CipherSuite::Hash,
-) -> Result<ServerRecord<'m, CipherSuite>, TlsError> {
-    let content_len = header.content_length();
-
-    let slice = &mut buf[*decoded..][..content_len];
-
-    *decoded += content_len;
-    *pending -= content_len;
-
-    ServerRecord::decode(header, slice, digest)
-}
+) -> Result<ServerRecord<'m, CipherSuite>, TlsError> { panic!("STUB: not implemented") }
 
 fn ensure_contiguous(
     buf: &mut [u8],
     decoded: &mut usize,
     pending: &mut usize,
     len: usize,
-) -> Result<(), TlsError> {
-    if *decoded + len > buf.len() {
-        if len > buf.len() {
-            error!(
-                "Record too large for buffer. Size: {} Buffer size: {}",
-                len,
-                buf.len()
-            );
-            return Err(TlsError::InsufficientSpace);
-        }
-        buf.copy_within(*decoded..*decoded + *pending, 0);
-        *decoded = 0;
-    }
-
-    Ok(())
-}
+) -> Result<(), TlsError> { panic!("STUB: not implemented") }
 
 #[cfg(test)]
 mod tests {
@@ -310,24 +155,24 @@ mod tests {
     fn can_read_blocking_case(chunk_size: usize) {
         let mut transport = ChunkRead(
             &[
-                // Header
+                
                 ContentType::ApplicationData as u8,
                 0x03,
                 0x03,
                 0x00,
                 0x04,
-                // Data
+                
                 0xde,
                 0xad,
                 0xbe,
                 0xef,
-                // Header
+                
                 ContentType::ApplicationData as u8,
                 0x03,
                 0x03,
                 0x00,
                 0x02,
-                // Data
+                
                 0xaa,
                 0xbb,
             ],
@@ -370,30 +215,30 @@ mod tests {
     #[test]
     fn can_read_blocking_must_rotate_buffer() {
         let mut transport = [
-            // Header
+            
             ContentType::ApplicationData as u8,
             0x03,
             0x03,
             0x00,
             0x04,
-            // Data
+            
             0xde,
             0xad,
             0xbe,
             0xef,
-            // Header
+            
             ContentType::ApplicationData as u8,
             0x03,
             0x03,
             0x00,
             0x02,
-            // Data
+            
             0xaa,
             0xbb,
         ]
         .as_slice();
 
-        let mut buf = [0; 4]; // cannot contain both data portions
+        let mut buf = [0; 4]; 
         let mut reader = RecordReader::new(&mut buf);
         let mut key_schedule = KeySchedule::<Aes128GcmSha256>::new();
 
@@ -429,13 +274,13 @@ mod tests {
     #[test]
     fn can_read_empty_record() {
         let mut transport = [
-            // Header
+            
             ContentType::ApplicationData as u8,
             0x03,
             0x03,
             0x00,
             0x00,
-            // Header
+            
             ContentType::ApplicationData as u8,
             0x03,
             0x03,
